@@ -11,7 +11,7 @@ makedepends=('cargo')
 options=('!debug')
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('cbf200ceb9b15576ba4bb1ba9de8683f82f24e0de9e4a3ff65aeda58c13898f4')
 
 prepare() {
   cd "$pkgname-$pkgver"
