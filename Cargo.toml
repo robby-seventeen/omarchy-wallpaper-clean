@@ -1,0 +1,27 @@
+[package]
+name = "omarchy-wallpaper-clean"
+version = "0.1.0"
+edition = "2024"
+description = "Validate an untrusted wallpaper and write it out again as a clean PNG"
+license = "MIT"
+repository = "https://github.com/robby-seventeen/omarchy-wallpaper-clean"
+
+[dependencies]
+image = { version = "0.25.10", default-features = false, features = ["bmp", "gif", "png"] }
+image-webp = "0.2.5"
+moxcms = "0.8"
+png = "0.18"
+zune-core = "0.5"
+zune-jpeg = "0.5"
+
+[dev-dependencies]
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "webp"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+# Untrusted sizes drive arithmetic in the decoders, so wrapping must panic.
+overflow-checks = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(fuzzing)"] }
